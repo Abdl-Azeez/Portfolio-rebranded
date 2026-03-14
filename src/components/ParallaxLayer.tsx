@@ -16,7 +16,7 @@ export default function ParallaxLayer({
   children,
   speed = 0.2,
   className,
-}: ParallaxLayerProps) {
+}: Readonly<ParallaxLayerProps>) {
   const ref = useRef<HTMLDivElement>(null)
 
   const { scrollYProgress } = useScroll({

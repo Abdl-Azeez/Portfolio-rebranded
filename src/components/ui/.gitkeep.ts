@@ -3,4 +3,3 @@
 // e.g. npx shadcn@latest add button card badge tooltip
 //
 // This file is a placeholder — do not delete this folder.
-export {}

@@ -20,7 +20,7 @@ const dotAnimate: Record<CursorVariant, TargetAndTransition> = {
 export default function CustomCursor() {
   // Detect touch devices on first render — hide on pointer: coarse
   const [isMobile] = useState<boolean>(
-    () => window.matchMedia('(pointer: coarse)').matches,
+    () => globalThis.matchMedia('(pointer: coarse)').matches,
   )
   const [variant, setVariant] = useState<CursorVariant>('default')
 
@@ -51,11 +51,11 @@ export default function CustomCursor() {
       }
     }
 
-    window.addEventListener('mousemove', handleMove)
-    window.addEventListener('mouseover', handleOver)
+    globalThis.addEventListener('mousemove', handleMove)
+    globalThis.addEventListener('mouseover', handleOver)
     return () => {
-      window.removeEventListener('mousemove', handleMove)
-      window.removeEventListener('mouseover', handleOver)
+      globalThis.removeEventListener('mousemove', handleMove)
+      globalThis.removeEventListener('mouseover', handleOver)
     }
   }, [isMobile, mx, my])
 

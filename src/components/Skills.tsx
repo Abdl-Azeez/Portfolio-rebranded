@@ -14,7 +14,15 @@ const CATEGORY_LABELS: Record<string, string> = {
 }
 
 // ─── Currently exploring ─────────────────────────────────────────────────────
-const EXPLORING = ['NestJS', 'FastAPI', 'LangChain', 'OpenAI API', 'Hugging Face', 'Vector DBs', 'GraphQL']
+const EXPLORING = [
+  "NestJS",
+  "FastAPI",
+  "Express.js",
+  "PostgreSQL",
+  "Redis",
+  "GraphQL",
+  "Prisma",
+];
 
 // ─── Neural-net / AI-graph illustration (replaces plain node graph) ──────────
 const NodeGraphIllustration = memo(function NodeGraphIllustration() {
@@ -62,21 +70,21 @@ const NodeGraphIllustration = memo(function NodeGraphIllustration() {
 
       {/* Input nodes */}
       {inputLayer.map((n, i) => (
-        <g key={`in-${i}`}>
+        <g key={`${n.cx}-${n.cy}`}>
           <circle cx={n.cx} cy={n.cy} r="7" fill="#0a0a0f" stroke="#00d4ff" strokeWidth="1" opacity="0.35" />
           <circle cx={n.cx} cy={n.cy} r="3" fill="#00d4ff" opacity="0.25" />
         </g>
       ))}
       {/* Hidden-A nodes */}
       {hiddenA.map((n, i) => (
-        <g key={`ha-${i}`}>
+        <g key={`${n.cx}-${n.cy}`}>
           <circle cx={n.cx} cy={n.cy} r="8" fill="#0a0a0f" stroke="#00d4ff" strokeWidth="1.2" opacity="0.45" />
           <circle cx={n.cx} cy={n.cy} r="3.5" fill="#00d4ff" opacity={0.2 + (i % 3) * 0.08} />
         </g>
       ))}
       {/* Hidden-B nodes */}
       {hiddenB.map((n, i) => (
-        <g key={`hb-${i}`}>
+        <g key={`${n.cx}-${n.cy}`}>
           <circle cx={n.cx} cy={n.cy} r="9" fill="#0a0a0f" stroke="#00d4ff" strokeWidth="1.4" opacity="0.55" />
           <circle cx={n.cx} cy={n.cy} r="4" fill="#00d4ff" opacity={0.25 + (i % 3) * 0.1} />
           {/* Glow ring on brightest nodes */}
@@ -85,7 +93,7 @@ const NodeGraphIllustration = memo(function NodeGraphIllustration() {
       ))}
       {/* Output nodes — brightest */}
       {outputLayer.map((n, i) => (
-        <g key={`out-${i}`}>
+        <g key={`${n.cx}-${n.cy}`}>
           <circle cx={n.cx} cy={n.cy} r="10" fill="#0a0a0f" stroke="#00d4ff" strokeWidth="1.6" opacity="0.7" />
           <circle cx={n.cx} cy={n.cy} r="5"  fill="#00d4ff" opacity="0.4" />
           <circle cx={n.cx} cy={n.cy} r="16" stroke="#00d4ff" strokeWidth="0.5" opacity="0.08" />
@@ -151,7 +159,7 @@ const CodeWindowIllustration = memo(function CodeWindowIllustration() {
         { y: 175, indent: 0, w: 52, label: 'public/' },
         { y: 190, indent: 0, w: 48, label: 'package' },
       ].map((f, i) => (
-        <g key={i}>
+        <g key={f.y}>
           <rect x={6 + f.indent} y={f.y - 9} width={f.w} height="10" rx="1"
             fill="#00d4ff" opacity={i === 2 ? 0.14 : 0.04} />
         </g>
@@ -172,7 +180,7 @@ const CodeWindowIllustration = memo(function CodeWindowIllustration() {
 
       {/* Code lines */}
       {[
-        { x: 88,  y: 90,  w: 120, c: '#00d4ff', o: 0.10 },
+        { x: 88,  y: 90,  w: 120, c: '#00d4ff', o: 0.1 },
         { x: 98,  y: 90,  w: 60,  c: '#4da6ff', o: 0.07 },
         { x: 88,  y: 106, w: 90,  c: '#00d4ff', o: 0.12 },
         { x: 182, y: 106, w: 110, c: '#4da6ff', o: 0.08 },
@@ -180,15 +188,15 @@ const CodeWindowIllustration = memo(function CodeWindowIllustration() {
         { x: 88,  y: 138, w: 70,  c: '#00d4ff', o: 0.11 },
         { x: 162, y: 138, w: 80,  c: '#4da6ff', o: 0.07 },
         { x: 88,  y: 154, w: 200, c: '#00d4ff', o: 0.08 },
-        { x: 98,  y: 170, w: 100, c: '#4da6ff', o: 0.10 },
+        { x: 98,  y: 170, w: 100, c: '#4da6ff', o: 0.1 },
         { x: 202, y: 170, w: 60,  c: '#00d4ff', o: 0.07 },
         { x: 88,  y: 186, w: 55,  c: '#00d4ff', o: 0.13 },
         { x: 147, y: 186, w: 90,  c: '#4da6ff', o: 0.09 },
         { x: 88,  y: 202, w: 170, c: '#00d4ff', o: 0.07 },
         { x: 88,  y: 218, w: 80,  c: '#00d4ff', o: 0.09 },
         { x: 172, y: 218, w: 50,  c: '#4da6ff', o: 0.06 },
-      ].map((l, i) => (
-        <rect key={i} x={l.x} y={l.y - 7} width={l.w} height="7" rx="1" fill={l.c} opacity={l.o} />
+      ].map((l) => (
+        <rect key={`${l.x}-${l.y}`} x={l.x} y={l.y - 7} width={l.w} height="7" rx="1" fill={l.c} opacity={l.o} />
       ))}
 
       {/* ── Blinking cursor ── */}
@@ -207,14 +215,14 @@ const CodeWindowIllustration = memo(function CodeWindowIllustration() {
 
       {/* ── Line numbers gutter ── */}
       {[58, 74, 90, 106, 122, 138, 154, 170, 186, 202, 218].map((y, i) => (
-        <text key={i} x="78" y={y} fontSize="7" textAnchor="end" fill="#00d4ff" opacity="0.12" fontFamily="monospace">{i + 1}</text>
+        <text key={y} x="78" y={y} fontSize="7" textAnchor="end" fill="#00d4ff" opacity="0.12" fontFamily="monospace">{i + 1}</text>
       ))}
     </svg>
   )
 })
 
 // ─── Skill badge ─────────────────────────────────────────────────────────────
-function SkillBadge({ name, delay }: { name: string; delay: number }) {
+function SkillBadge({ name, delay }: Readonly<{ name: string; delay: number }>) {
   return (
     <motion.span
       initial={{ opacity: 0, y: 20 }}
@@ -223,7 +231,7 @@ function SkillBadge({ name, delay }: { name: string; delay: number }) {
       transition={{ duration: 0.4, delay, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ scale: 1.05 }}
       data-cursor-hover
-      className="inline-flex cursor-default select-none items-center rounded-full border border-white/5 bg-[#111118] px-4 py-2 text-sm font-medium text-[#f0f0ff] transition-colors duration-200 hover:border-[#00d4ff]/60 hover:text-[#00d4ff]"
+      className="inline-flex cursor-default select-none items-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors duration-200 hover:border-[#00d4ff]/60 hover:text-[#00d4ff]"
       style={{
         transition: 'border-color 0.2s, color 0.2s, box-shadow 0.2s',
       }}
@@ -240,7 +248,7 @@ function SkillBadge({ name, delay }: { name: string; delay: number }) {
 }
 
 // ─── Exploring badge ─────────────────────────────────────────────────────────
-function ExploringBadge({ name, delay }: { name: string; delay: number }) {
+function ExploringBadge({ name, delay }: Readonly<{ name: string; delay: number }>) {
   return (
     <motion.span
       initial={{ opacity: 0, y: 20 }}
@@ -249,7 +257,7 @@ function ExploringBadge({ name, delay }: { name: string; delay: number }) {
       transition={{ duration: 0.4, delay, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ scale: 1.05 }}
       data-cursor-hover
-      className="inline-flex cursor-default select-none items-center gap-1.5 rounded-full border border-dashed border-[#00d4ff]/30 bg-[#00d4ff]/5 px-4 py-2 text-sm font-medium text-[#8888aa] transition-colors duration-200 hover:border-[#00d4ff]/60 hover:text-[#00d4ff]"
+      className="inline-flex cursor-default select-none items-center gap-1.5 rounded-full border border-dashed border-[#00d4ff]/30 bg-[#00d4ff]/5 px-4 py-2 text-sm font-medium text-[var(--text-muted)] transition-colors duration-200 hover:border-[#00d4ff]/60 hover:text-[#00d4ff]"
     >
       <span>🔬</span>
       {name}
@@ -292,7 +300,7 @@ export default function Skills() {
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="mb-14 font-display text-4xl font-black text-[#f0f0ff] md:text-5xl"
+          className="mb-14 font-display text-4xl font-black text-[var(--text-primary)] md:text-5xl"
         >
           Technologies &amp; Tools
         </motion.h2>
@@ -308,7 +316,7 @@ export default function Skills() {
                   initial={{ opacity: 0 }}
                   animate={inView ? { opacity: 1 } : {}}
                   transition={{ duration: 0.4, delay: 0.15 }}
-                  className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.18em] text-[#8888aa]"
+                  className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]"
                 >
                   {CATEGORY_LABELS[category]}
                 </motion.p>
@@ -330,7 +338,7 @@ export default function Skills() {
               initial={{ opacity: 0 }}
               animate={inView ? { opacity: 1 } : {}}
               transition={{ duration: 0.4, delay: 0.2 }}
-              className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.18em] text-[#8888aa]"
+              className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]"
             >
               Currently Exploring
             </motion.p>

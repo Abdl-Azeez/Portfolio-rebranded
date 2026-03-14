@@ -6,56 +6,122 @@ import ParallaxLayer from './ParallaxLayer'
 import { experience } from '@/data/experience'
 import type { Experience as ExperienceType } from '@/types'
 
-// ─── Laptop outline illustration ─────────────────────────────────────────────
+// ─── Laptop illustration — screen showing rich code + keyboard detail ────────
 const LaptopIllustration = memo(function LaptopIllustration() {
+  // Code token rows: [x, y, width, color, opacity]
+  const tokens: [number, number, number, string, number][] = [
+    // line 1 — import keyword + module
+    [96, 62,  44, '#4da6ff', 0.35], [144, 62, 10, '#00d4ff', 0.2], [158, 62, 80, '#00d4ff', 0.22], [242, 62, 10, '#4da6ff', 0.2], [256, 62, 60, '#00d4ff', 0.18],
+    // line 2 — blank indent
+    [96, 78,  22, '#4da6ff', 0.2], [122, 78, 50, '#00d4ff', 0.16], [176, 78, 10, '#00d4ff', 0.2], [190, 78, 70, '#4da6ff', 0.14],
+    // line 3 — highlighted active
+    [96, 94,  50, '#00d4ff', 0.3], [150, 94, 12, '#4da6ff', 0.25], [166, 94, 90, '#00d4ff', 0.22], [260, 94, 30, '#4da6ff', 0.18],
+    // line 4
+    [106,110, 30, '#4da6ff', 0.18], [140,110, 80, '#00d4ff', 0.14], [224,110, 12, '#4da6ff', 0.2],
+    // line 5
+    [106,126, 55, '#00d4ff', 0.18], [165,126, 10, '#4da6ff', 0.2], [179,126, 60, '#00d4ff', 0.14],
+    // line 6 — highlighted
+    [96, 142, 44, '#00d4ff', 0.28], [144,142, 10, '#4da6ff', 0.22], [158,142,100, '#00d4ff', 0.18],
+    // line 7
+    [106,158, 25, '#4da6ff', 0.16], [135,158, 70, '#00d4ff', 0.13], [209,158, 40, '#4da6ff', 0.14],
+    // line 8
+    [106,174, 60, '#00d4ff', 0.14], [170,174, 10, '#4da6ff', 0.18], [184,174, 55, '#00d4ff', 0.12],
+    // line 9
+    [96, 190, 38, '#4da6ff', 0.2], [138,190, 12, '#00d4ff', 0.2], [154,190, 75, '#00d4ff', 0.14],
+    // line 10
+    [96, 206, 28, '#00d4ff', 0.22], [128,206, 10, '#4da6ff', 0.18],
+  ]
+
   return (
     <svg width="480" height="340" viewBox="0 0 480 340" fill="none" aria-hidden="true" className="select-none">
-      {/* Screen body */}
-      <rect x="60" y="20" width="360" height="230" rx="14" stroke="#00d4ff" strokeWidth="1.5" opacity="0.07" />
-      {/* Screen inner bezel */}
-      <rect x="78" y="36" width="324" height="198" rx="6" stroke="#00d4ff" strokeWidth="1" opacity="0.05" />
-      {/* Code lines on screen */}
-      <line x1="100" y1="70"  x2="220" y2="70"  stroke="#00d4ff" strokeWidth="1" opacity="0.06" />
-      <line x1="100" y1="88"  x2="300" y2="88"  stroke="#00d4ff" strokeWidth="1" opacity="0.05" />
-      <line x1="118" y1="106" x2="260" y2="106" stroke="#00d4ff" strokeWidth="1" opacity="0.05" />
-      <line x1="118" y1="124" x2="340" y2="124" stroke="#00d4ff" strokeWidth="1" opacity="0.04" />
-      <line x1="118" y1="142" x2="290" y2="142" stroke="#00d4ff" strokeWidth="1" opacity="0.04" />
-      <line x1="100" y1="160" x2="200" y2="160" stroke="#00d4ff" strokeWidth="1" opacity="0.05" />
-      <line x1="118" y1="178" x2="310" y2="178" stroke="#00d4ff" strokeWidth="1" opacity="0.04" />
-      <line x1="118" y1="196" x2="240" y2="196" stroke="#00d4ff" strokeWidth="1" opacity="0.04" />
-      {/* Hinge */}
-      <rect x="60" y="248" width="360" height="8" rx="2" stroke="#00d4ff" strokeWidth="1" opacity="0.06" />
-      {/* Base */}
-      <path d="M20 256 L460 256 L440 310 L40 310 Z" stroke="#00d4ff" strokeWidth="1.5" opacity="0.06" fill="none" />
-      {/* Touchpad */}
-      <rect x="178" y="270" width="124" height="26" rx="4" stroke="#00d4ff" strokeWidth="1" opacity="0.05" />
-      {/* Keyboard rows */}
-      {[0, 1, 2].map(row => (
-        Array.from({ length: 10 }, (_, col) => (
+      <defs>
+        <radialGradient id="lp-glow" cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stopColor="#00d4ff" stopOpacity="0.06" />
+          <stop offset="100%" stopColor="#00d4ff" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect x="0" y="0" width="480" height="340" fill="url(#lp-glow)" />
+
+      {/* ── Screen body ── */}
+      <rect x="56"  y="16"  width="368" height="236" rx="14" stroke="#00d4ff" strokeWidth="1.5" opacity="0.12" fill="rgba(0,212,255,0.015)" />
+      {/* Screen bezel */}
+      <rect x="72"  y="30"  width="336" height="208" rx="6"  stroke="#00d4ff" strokeWidth="0.8" opacity="0.06" fill="rgba(0,212,255,0.01)" />
+      {/* Top notch */}
+      <rect x="218" y="16" width="44" height="5" rx="2.5" fill="#00d4ff" opacity="0.07" />
+      {/* Corner dots */}
+      <circle cx="56"  cy="16"  r="3" fill="#00d4ff" opacity="0.12" />
+      <circle cx="424" cy="16"  r="3" fill="#00d4ff" opacity="0.12" />
+      <circle cx="56"  cy="252" r="3" fill="#00d4ff" opacity="0.12" />
+      <circle cx="424" cy="252" r="3" fill="#00d4ff" opacity="0.12" />
+
+      {/* ── Title bar ── */}
+      <rect x="72" y="30" width="336" height="22" rx="4" fill="rgba(0,212,255,0.03)" />
+      <line x1="72" y1="52" x2="408" y2="52" stroke="#00d4ff" strokeWidth="0.7" opacity="0.06" />
+      {/* Traffic dots */}
+      <circle cx="87"  cy="41" r="4" fill="#ff5f56" opacity="0.2" />
+      <circle cx="100" cy="41" r="4" fill="#ffbd2e" opacity="0.18" />
+      <circle cx="113" cy="41" r="4" fill="#27c93f" opacity="0.18" />
+      {/* Tab pills */}
+      <rect x="128" y="34" width="60" height="14" rx="4" fill="rgba(0,212,255,0.07)" />
+      <rect x="194" y="34" width="50" height="14" rx="4" fill="rgba(0,212,255,0.03)" />
+      <text x="158" y="45" textAnchor="middle" fontSize="6" fill="#00d4ff" opacity="0.3" fontFamily="monospace">page.tsx</text>
+      <text x="219" y="45" textAnchor="middle" fontSize="6" fill="#00d4ff" opacity="0.2" fontFamily="monospace">api.ts</text>
+
+      {/* ── Line-number gutter ── */}
+      <line x1="86" y1="52" x2="86" y2="238" stroke="#00d4ff" strokeWidth="0.6" opacity="0.05" />
+      {[62,78,94,110,126,142,158,174,190,206].map((y, i) => (
+        <text key={y} x="83" y={y} textAnchor="end" fontSize="6" fill="#00d4ff" opacity="0.14" fontFamily="monospace">{i+1}</text>
+      ))}
+
+      {/* ── Active line highlight ── */}
+      <rect x="87" y="85" width="320" height="13" rx="2" fill="rgba(0,212,255,0.05)" />
+      <rect x="87" y="133" width="320" height="13" rx="2" fill="rgba(0,212,255,0.04)" />
+
+      {/* ── Code tokens ── */}
+      {tokens.map(([x, y, w, color, opacity]) => (
+        <rect key={`${x}-${y}`} x={x} y={y - 8} width={w} height="8" rx="1.5" fill={color} opacity={opacity} />
+      ))}
+
+      {/* Blinking cursor */}
+      <rect x="96" y="214" width="5" height="10" rx="1" fill="#00d4ff" opacity="0.5" />
+
+      {/* ── Hinge ── */}
+      <rect x="56" y="250" width="368" height="8" rx="2" stroke="#00d4ff" strokeWidth="0.8" opacity="0.07" fill="rgba(0,212,255,0.02)" />
+
+      {/* ── Base ── */}
+      <path d="M18 258 L462 258 L442 312 L38 312 Z" stroke="#00d4ff" strokeWidth="1.5" opacity="0.07" fill="none" />
+
+      {/* ── Keyboard rows (3 staggered rows of keys) ── */}
+      {[0, 1, 2].map(row =>
+        Array.from({ length: row === 2 ? 8 : 10 }, (_, col) => (
           <rect
-            key={`${row}-${col}`}
-            x={68 + col * 35}
-            y={262 + row * 0}
-            width="28"
-            height="5"
-            rx="1"
-            stroke="#00d4ff"
-            strokeWidth="0.6"
-            opacity="0.04"
+            key={`k${row}-${col}`}
+            x={(row === 2 ? 82 : 62) + col * 34 + row * 3}
+            y={264 + row * 12}
+            width="26" height="9" rx="2"
+            stroke="#00d4ff" strokeWidth="0.7"
+            fill="rgba(0,212,255,0.012)"
+            opacity="0.08"
           />
         ))
-      ))}
-      {/* Corner dots */}
-      <circle cx="60"  cy="20"  r="3" fill="#00d4ff" opacity="0.07" />
-      <circle cx="420" cy="20"  r="3" fill="#00d4ff" opacity="0.07" />
-      <circle cx="60"  cy="250" r="3" fill="#00d4ff" opacity="0.07" />
-      <circle cx="420" cy="250" r="3" fill="#00d4ff" opacity="0.07" />
+      )}
+
+      {/* ── Touchpad ── */}
+      <rect x="176" y="276" width="128" height="28" rx="5" stroke="#00d4ff" strokeWidth="0.8" opacity="0.07" fill="rgba(0,212,255,0.01)" />
+      <line x1="240" y1="276" x2="240" y2="304" stroke="#00d4ff" strokeWidth="0.4" opacity="0.05" />
+
+      {/* ── Bottom circuit traces ── */}
+      <line x1="38"  y1="320" x2="140" y2="320" stroke="#00d4ff" strokeWidth="0.7" opacity="0.06" />
+      <line x1="140" y1="320" x2="140" y2="330" stroke="#00d4ff" strokeWidth="0.7" opacity="0.06" />
+      <line x1="340" y1="320" x2="442" y2="320" stroke="#00d4ff" strokeWidth="0.7" opacity="0.06" />
+      <circle cx="140" cy="320" r="2" fill="#00d4ff" opacity="0.12" />
+      <circle cx="340" cy="320" r="2" fill="#00d4ff" opacity="0.12" />
     </svg>
   )
 })
 
 // ─── Desktop: right detail panel ─────────────────────────────────────────────
-function DetailsPanel({ job }: { job: ExperienceType }) {
+function DetailsPanel({ job }: Readonly<{ job: ExperienceType }>) {
   return (
     <motion.div
       key={job.id}
@@ -66,19 +132,19 @@ function DetailsPanel({ job }: { job: ExperienceType }) {
       className="flex flex-col gap-5"
     >
       <div>
-        <h3 className="font-display text-2xl font-bold text-[#f0f0ff]">{job.role}</h3>
-        <p className="mt-1 font-body text-sm text-[#8888aa]">
+        <h3 className="font-display text-2xl font-bold text-[var(--text-primary)]">{job.role}</h3>
+        <p className="mt-1 font-body text-sm text-[var(--text-muted)]">
           {job.company}&nbsp;&nbsp;·&nbsp;&nbsp;{job.period}&nbsp;&nbsp;·&nbsp;&nbsp;{job.location}
         </p>
       </div>
       <ul className="flex flex-col gap-3">
         {job.bullets.map((bullet, i) => (
           <motion.li
-            key={i}
+            key={bullet}
             initial={{ opacity: 0, x: 12 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.3, delay: i * 0.07, ease: 'easeOut' }}
-            className="flex items-start gap-3 font-body text-sm leading-relaxed text-[#8888aa]"
+            className="flex items-start gap-3 font-body text-sm leading-relaxed text-[var(--text-muted)]"
           >
             <span className="mt-[2px] shrink-0 text-[#00d4ff] text-xs">▸</span>
             {bullet}
@@ -95,12 +161,12 @@ function AccordionItem({
   isOpen,
   onToggle,
   index,
-}: {
+}: Readonly<{
   job: ExperienceType
   isOpen: boolean
   onToggle: () => void
   index: number
-}) {
+}>) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -114,7 +180,7 @@ function AccordionItem({
         <motion.div
           animate={isOpen ? { scale: 1.4 } : { scale: 1 }}
           transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-          className="h-3 w-3 rounded-full border-2 border-[#00d4ff] bg-[#0a0a0f]"
+          className="h-3 w-3 rounded-full border-2 border-[#00d4ff] bg-[var(--background)]"
           style={isOpen ? { boxShadow: '0 0 10px rgba(0,212,255,0.5)' } : {}}
         />
         {isOpen && (
@@ -133,11 +199,11 @@ function AccordionItem({
         className="flex w-full items-start justify-between gap-4 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00d4ff]/70 rounded"
       >
         <div>
-          <p className="font-display font-bold text-[#f0f0ff]">{job.role}</p>
+          <p className="font-display font-bold text-[var(--text-primary)]">{job.role}</p>
           <p className="mt-0.5 font-body text-sm text-[#00d4ff]">{job.company}</p>
-          <p className="mt-0.5 font-body text-xs text-[#8888aa]">{job.period} · {job.location}</p>
+          <p className="mt-0.5 font-body text-xs text-[var(--text-muted)]">{job.period} · {job.location}</p>
         </div>
-        <span className="mt-1 shrink-0 text-lg font-light text-[#8888aa]">
+        <span className="mt-1 shrink-0 text-lg font-light text-[var(--text-muted)]">
           {isOpen ? '−' : '+'}
         </span>
       </button>
@@ -156,11 +222,11 @@ function AccordionItem({
             <ul className="flex flex-col gap-2.5 pb-5">
               {job.bullets.map((bullet, i) => (
                 <motion.li
-                  key={i}
+                  key={bullet}
                   initial={{ opacity: 0, x: 10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.06, duration: 0.28 }}
-                  className="flex items-start gap-2.5 font-body text-sm leading-relaxed text-[#8888aa]"
+                  className="flex items-start gap-2.5 font-body text-sm leading-relaxed text-[var(--text-muted)]"
                 >
                   <span className="mt-[2px] shrink-0 text-[#00d4ff] text-xs">▸</span>
                   {bullet}
@@ -183,7 +249,10 @@ export default function Experience() {
   const activeJob = experience.find((e) => e.id === activeId) ?? experience[0]
 
   return (
-    <SectionWrapper id="work" className="relative overflow-hidden py-28 px-6 md:px-12">
+    <SectionWrapper
+      id="experience"
+      className="relative overflow-hidden py-28 px-6 md:px-12"
+    >
       {/* ── Background laptop illustration ──────────────────────── */}
       <div className="pointer-events-none absolute -right-16 top-1/2 -translate-y-1/2 z-0">
         <ParallaxLayer speed={0.1}>
@@ -205,7 +274,7 @@ export default function Experience() {
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="mb-14 font-display text-4xl font-black text-[#f0f0ff] md:text-5xl"
+          className="mb-14 font-display text-4xl font-black text-[var(--text-primary)] md:text-5xl"
         >
           Work Experience
         </motion.h2>
@@ -215,7 +284,7 @@ export default function Experience() {
           {/* Left tab list */}
           <ul className="flex flex-col gap-1 border-l border-white/8">
             {experience.map((job, i) => {
-              const isActive = job.id === activeId
+              const isActive = job.id === activeId;
               return (
                 <motion.li
                   key={job.id}
@@ -228,20 +297,24 @@ export default function Experience() {
                     data-cursor-hover
                     className={`w-full pl-5 pr-3 py-4 text-left border-l-2 transition-all duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#00d4ff]/70 ${
                       isActive
-                        ? 'border-[#00d4ff] bg-[#00d4ff]/10 text-[#00d4ff]'
-                        : 'border-transparent text-[#8888aa] hover:text-[#f0f0ff] hover:bg-white/3'
+                        ? "border-[#00d4ff] bg-[#00d4ff]/10 text-[#00d4ff]"
+                        : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-white/3"
                     }`}
                   >
-                    <p className="font-body font-medium text-sm leading-snug">{job.company}</p>
-                    <p className="font-body text-xs opacity-70 mt-0.5">{job.period}</p>
+                    <p className="font-body font-medium text-sm leading-snug">
+                      {job.company}
+                    </p>
+                    <p className="font-body text-xs opacity-70 mt-0.5">
+                      {job.period}
+                    </p>
                   </button>
                 </motion.li>
-              )
+              );
             })}
           </ul>
 
           {/* Right details panel */}
-          <div className="min-h-[280px] rounded-2xl border border-white/5 bg-[#111118] p-8">
+          <div className="min-h-[280px] rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-8">
             <AnimatePresence mode="wait">
               <DetailsPanel key={activeJob.id} job={activeJob} />
             </AnimatePresence>
@@ -267,6 +340,6 @@ export default function Experience() {
         </div>
       </div>
     </SectionWrapper>
-  )
+  );
 }
 

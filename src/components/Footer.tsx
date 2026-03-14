@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Github, Linkedin } from 'lucide-react'
+import { GithubIcon, LinkedinIcon } from 'lucide-react'
 
 const SOCIALS = [
-  { Icon: Github,   label: 'GitHub',   href: 'https://github.com/Abdl-Azeez'      },
-  { Icon: Linkedin, label: 'LinkedIn',  href: 'https://linkedin.com/in/abdl-azeez' },
+  { Icon: GithubIcon,   label: 'GitHub',   href: 'https://github.com/Abdl-Azeez'      },
+  { Icon: LinkedinIcon, label: 'LinkedIn',  href: 'https://linkedin.com/in/abdl-azeez' },
 ] as const
 
 // ─── Subtle full-width network-graph background ────────────────────────────
@@ -33,16 +33,16 @@ function NetworkGraphBg() {
       aria-hidden="true"
       className="absolute inset-0 h-full w-full select-none"
     >
-      {edges.map(([a, b], i) => (
+      {edges.map(([a, b]) => (
         <line
-          key={i}
+          key={`${a}-${b}`}
           x1={nodes[a].cx} y1={nodes[a].cy}
           x2={nodes[b].cx} y2={nodes[b].cy}
           stroke="#00d4ff" strokeWidth="0.6" opacity="0.03"
         />
       ))}
-      {nodes.map((n, i) => (
-        <circle key={i} cx={n.cx} cy={n.cy} r="2.5" fill="#00d4ff" opacity="0.04" />
+      {nodes.map((n) => (
+        <circle key={`${n.cx}-${n.cy}`} cx={n.cx} cy={n.cy} r="2.5" fill="#00d4ff" opacity="0.04" />
       ))}
     </svg>
   )
@@ -50,10 +50,10 @@ function NetworkGraphBg() {
 
 export default function Footer() {
   const [arrowHovered, setArrowHovered] = useState(false)
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
+  const scrollToTop = () => globalThis.scrollTo({ top: 0, behavior: 'smooth' })
 
   return (
-    <footer className="relative overflow-hidden bg-[#0a0a0f] py-12 px-6 text-center">
+    <footer className="relative overflow-hidden bg-[var(--background)] py-12 px-6 text-center">
       <NetworkGraphBg />
 
       <div className="relative z-10">
@@ -61,7 +61,7 @@ export default function Footer() {
         <p className="font-display font-bold text-[#00d4ff] text-2xl tracking-tight">AA</p>
 
         {/* Tagline */}
-        <p className="mt-2 font-body text-sm text-[#8888aa] leading-relaxed">
+        <p className="mt-2 font-body text-sm text-[var(--text-muted)] leading-relaxed">
           Crafting seamless web experiences, one component at a time.
         </p>
 
@@ -75,7 +75,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               aria-label={label}
               data-cursor-hover
-              className="rounded text-[#8888aa] transition-colors duration-200 hover:text-[#00d4ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00d4ff]/70"
+              className="rounded text-[var(--text-muted)] transition-colors duration-200 hover:text-[#00d4ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00d4ff]/70"
               whileHover={{ scale: 1.2 }}
               transition={{ type: 'spring', stiffness: 300, damping: 15 }}
             >
@@ -85,10 +85,10 @@ export default function Footer() {
         </div>
 
         {/* Divider */}
-        <div className="mt-8 border-t border-white/5" />
+        <div className="mt-8 border-t border-[var(--border-subtle)]" />
 
         {/* Bottom row */}
-        <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-body text-sm text-[#8888aa]">
+        <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-body text-sm text-[var(--text-muted)]">
           <span>© 2025 Azeez Adediran. All rights reserved.</span>
           <button
             type="button"

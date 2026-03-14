@@ -29,12 +29,12 @@ export function useCustomCursor(): CursorState {
       setCursor((prev) => ({ ...prev, isHovering: !!hoverable }))
     }
 
-    window.addEventListener('mousemove', handleMouseMove)
-    window.addEventListener('mouseover', handleMouseOver)
+    globalThis.addEventListener('mousemove', handleMouseMove)
+    globalThis.addEventListener('mouseover', handleMouseOver)
 
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove)
-      window.removeEventListener('mouseover', handleMouseOver)
+      globalThis.removeEventListener('mousemove', handleMouseMove)
+      globalThis.removeEventListener('mouseover', handleMouseOver)
     }
   }, [])
 

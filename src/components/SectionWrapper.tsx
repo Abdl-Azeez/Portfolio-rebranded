@@ -20,7 +20,7 @@ export default function SectionWrapper({
   className,
   id,
   delay = 0,
-}: SectionWrapperProps) {
+}: Readonly<SectionWrapperProps>) {
   const { ref, inView } = useInView({
     threshold: 0.12,
     triggerOnce: true,

@@ -9,6 +9,7 @@ export interface Project {
   githubUrl: string
   liveUrl?: string
   imageUrl?: string
+  forked?: boolean
 }
 
 export interface Experience {

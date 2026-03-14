@@ -14,7 +14,7 @@ interface PreloaderProps {
  *  3) Entire overlay scales up + fades out (0.4s)
  *  4) onComplete() called → parent unmounts this component
  */
-export default function Preloader({ onComplete }: PreloaderProps) {
+export default function Preloader({ onComplete }: Readonly<PreloaderProps>) {
   const [scope, animate] = useAnimate()
 
   useEffect(() => {
@@ -45,7 +45,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
   return (
     <motion.div
       ref={scope}
-      className="fixed inset-0 z-[99998] flex flex-col items-center justify-center bg-[#0a0a0f] select-none overflow-hidden"
+      className="fixed inset-0 z-[99998] flex flex-col items-center justify-center bg-[var(--background)] select-none overflow-hidden"
     >
       {/* ── "AA" initials ─────────────────────────────────────────── */}
       <div className="flex items-end leading-none">

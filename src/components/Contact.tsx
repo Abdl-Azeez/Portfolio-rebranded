@@ -1,6 +1,6 @@
 import { useState, useCallback, memo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Mail, Phone, MapPin, Github, Linkedin } from 'lucide-react'
+import { Mail, Phone, MapPin, GithubIcon, LinkedinIcon } from 'lucide-react'
 import { useInView } from 'react-intersection-observer'
 import SectionWrapper from './SectionWrapper'
 import ParallaxLayer from './ParallaxLayer'
@@ -69,21 +69,23 @@ function Spinner() {
 const CONFETTI = Array.from({ length: 12 }, (_, i) => {
   const rads = ((i / 12) * 360 * Math.PI) / 180
   const dist = 38 + (i % 3) * 14
+  const innerSize = i % 3 === 1 ? 4 : 5
+  const size = i % 3 === 0 ? 6 : innerSize
   return {
     x: Math.cos(rads) * dist,
     y: Math.sin(rads) * dist,
-    size: i % 3 === 0 ? 6 : i % 3 === 1 ? 4 : 5,
+    size,
     delay: i * 0.03,
   }
 })
 
-function ConfettiBurst({ active }: { active: boolean }) {
+function ConfettiBurst({ active }: Readonly<{ active: boolean }>) {
   return (
     <AnimatePresence>
       {active &&
-        CONFETTI.map((dot, i) => (
+        CONFETTI.map((dot) => (
           <motion.div
-            key={i}
+            key={dot.delay}
             aria-hidden
             className="pointer-events-none absolute left-1/2 top-1/2 rounded-full bg-[#00d4ff]"
             style={{
@@ -107,79 +109,92 @@ function Field({
   label,
   id,
   children,
-}: {
-  label: string
-  id: string
-  children: React.ReactNode
-}) {
+}: Readonly<{
+  label: string;
+  id: string;
+  children: React.ReactNode;
+}>) {
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="font-body text-sm text-[#8888aa]">
+      <label
+        htmlFor={id}
+        className="font-body text-sm text-[var(--text-muted)]"
+      >
         {label}
       </label>
       {children}
     </div>
-  )
+  );
 }
 
 const inputBase =
-  'w-full rounded-xl border border-white/5 bg-[#111118] px-4 py-3 font-body text-sm text-[#f0f0ff] placeholder:text-[#8888aa]/50 outline-none transition-[border-color,box-shadow] duration-200 focus:border-[#00d4ff]/50 focus:ring-1 focus:ring-[#00d4ff]/20'
+  "w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-4 py-3 font-body text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/50 outline-none transition-[border-color,box-shadow] duration-200 focus:border-[#00d4ff]/50 focus:ring-1 focus:ring-[#00d4ff]/20";
 
 // ─── Contact info row ─────────────────────────────────────────────────────────
 function InfoRow({
   icon,
   href,
   children,
-}: {
-  icon: React.ReactNode
-  href?: string
-  children: React.ReactNode
-}) {
-  const Tag = href ? 'a' : 'div'
+}: Readonly<{
+  icon: React.ReactNode;
+  href?: string;
+  children: React.ReactNode;
+}>) {
+  const Tag = href ? "a" : "div";
   return (
     <Tag
-      {...(href ? { href, target: href.startsWith('http') ? '_blank' : undefined, rel: href.startsWith('http') ? 'noopener noreferrer' : undefined } : {})}
+      {...(href
+        ? {
+            href,
+            target: href.startsWith("http") ? "_blank" : undefined,
+            rel: href.startsWith("http") ? "noopener noreferrer" : undefined,
+          }
+        : {})}
       data-cursor-hover
-      className="group flex cursor-pointer items-center gap-3 font-body text-sm text-[#8888aa] transition-colors duration-200 hover:text-[#f0f0ff]"
+      className="group flex cursor-pointer items-center gap-3 font-body text-sm text-[var(--text-muted)] transition-colors duration-200 hover:text-[var(--text-primary)]"
     >
       <span className="shrink-0 text-[#00d4ff]">{icon}</span>
       {children}
     </Tag>
-  )
+  );
 }
 
 // ─── Main component ───────────────────────────────────────────────────────────
 export default function Contact() {
-  const { ref, inView } = useInView({ threshold: 0.08, triggerOnce: true })
+  const { ref, inView } = useInView({ threshold: 0.08, triggerOnce: true });
 
-  const [form, setForm] = useState<FormValues>({ name: '', email: '', message: '' })
-  const [sendState, setSendState] = useState<SendState>('idle')
+  const [form, setForm] = useState<FormValues>({
+    name: "",
+    email: "",
+    message: "",
+  });
+  const [sendState, setSendState] = useState<SendState>("idle");
 
   const handleChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
+      setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
     },
     [],
-  )
+  );
 
   const handleSubmit = useCallback(
-    (e: React.FormEvent) => {
-      e.preventDefault()
-      if (sendState !== 'idle') return
-      setSendState('loading')
+    (e: React.FormEvent<HTMLFormElement>) => {
+      e.preventDefault();
+      if (sendState !== "idle") return;
+      setSendState("loading");
       // Simulate async send — swap for EmailJS / Resend later
       setTimeout(() => {
-        setSendState('success')
-        setForm({ name: '', email: '', message: '' })
-      }, 1500)
+        setSendState("success");
+        setForm({ name: "", email: "", message: "" });
+      }, 1500);
     },
     [sendState],
-  )
+  );
 
   return (
     <SectionWrapper
       id="contact"
-      className="relative overflow-hidden bg-[#0d0d14] py-28 px-6 md:px-12"
+      className="relative overflow-hidden bg-[var(--background)] py-28 px-6 md:px-12"
     >
       {/* ── Bottom-centre radial glow ──────────────────────────── */}
       <div
@@ -187,7 +202,8 @@ export default function Contact() {
         style={{
           width: 800,
           height: 800,
-          background: 'radial-gradient(circle, rgba(0,212,255,0.04) 0%, transparent 65%)',
+          background:
+            "radial-gradient(circle, rgba(0,212,255,0.04) 0%, transparent 65%)",
         }}
         aria-hidden="true"
       />
@@ -195,7 +211,6 @@ export default function Contact() {
       <div ref={ref} className="relative z-10 mx-auto max-w-6xl">
         {/* ── Main grid ─────────────────────────────────────────── */}
         <div className="grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-20 items-start">
-
           {/* ── LEFT ─────────────────────────────────────────────── */}
           <div>
             <motion.p
@@ -212,12 +227,12 @@ export default function Contact() {
               initial={{ opacity: 0, y: 24 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.55, delay: 0.1 }}
-              className="font-display font-black leading-[1.08] text-[#f0f0ff]"
-              style={{ fontSize: 'clamp(40px, 6vw, 72px)' }}
+              className="font-display font-black leading-[1.08] text-[var(--text-primary)]"
+              style={{ fontSize: "clamp(40px, 6vw, 72px)" }}
             >
               Have a project
               <br />
-              in{' '}
+              in{" "}
               <span className="bg-gradient-to-r from-[#00d4ff] to-[#0070ff] bg-clip-text text-transparent">
                 mind?
               </span>
@@ -228,10 +243,10 @@ export default function Contact() {
               initial={{ opacity: 0, y: 16 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="mt-4 max-w-sm font-body text-base leading-relaxed text-[#8888aa]"
+              className="mt-4 max-w-sm font-body text-base leading-relaxed text-[var(--text-muted)]"
             >
-              I'm open to full-time roles, freelance projects, and exciting collaborations.
-              Let's build something great together.
+              I'm open to full-time roles, freelance projects, and exciting
+              collaborations. Let's build something great together.
             </motion.p>
 
             {/* Contact info */}
@@ -241,7 +256,10 @@ export default function Contact() {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="mt-8 flex flex-col gap-4"
             >
-              <InfoRow icon={<Mail size={18} />} href="mailto:hazeezadediran@gmail.com">
+              <InfoRow
+                icon={<Mail size={18} />}
+                href="mailto:hazeezadediran@gmail.com"
+              >
                 hazeezadediran@gmail.com
               </InfoRow>
               <InfoRow icon={<Phone size={18} />} href="tel:+601127127499">
@@ -260,8 +278,16 @@ export default function Contact() {
               className="mt-6 flex items-center gap-4"
             >
               {[
-                { Icon: Github,   label: 'GitHub',   href: 'https://github.com/Abdl-Azeez'              },
-                { Icon: Linkedin, label: 'LinkedIn',  href: 'https://linkedin.com/in/abdl-azeez'         },
+                {
+                  Icon: GithubIcon,
+                  label: "GitHub",
+                  href: "https://github.com/Abdl-Azeez",
+                },
+                {
+                  Icon: LinkedinIcon,
+                  label: "LinkedIn",
+                  href: "https://linkedin.com/in/abdl-azeez",
+                },
               ].map(({ Icon, label, href }) => (
                 <motion.a
                   key={label}
@@ -270,9 +296,9 @@ export default function Contact() {
                   rel="noopener noreferrer"
                   aria-label={label}
                   data-cursor-hover
-                  className="text-[#8888aa] transition-colors duration-200 hover:text-[#00d4ff]"
+                  className="text-[var(--text-muted)] transition-colors duration-200 hover:text-[#00d4ff]"
                   whileHover={{ scale: 1.2 }}
-                  transition={{ type: 'spring', stiffness: 300, damping: 15 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 15 }}
                 >
                   <Icon size={20} />
                 </motion.a>
@@ -289,7 +315,11 @@ export default function Contact() {
               <ParallaxLayer speed={0.15}>
                 <motion.div
                   animate={{ y: [-8, 8, -8] }}
-                  transition={{ duration: 3, ease: 'easeInOut', repeat: Infinity }}
+                  transition={{
+                    duration: 3,
+                    ease: "easeInOut",
+                    repeat: Infinity,
+                  }}
                 >
                   <EnvelopeIllustration />
                 </motion.div>
@@ -303,7 +333,11 @@ export default function Contact() {
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
           >
-            <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
+            <form
+              onSubmit={handleSubmit}
+              className="flex flex-col gap-5"
+              noValidate
+            >
               <Field label="Name" id="contact-name">
                 <input
                   id="contact-name"
@@ -345,16 +379,20 @@ export default function Contact() {
 
               {/* Submit button */}
               <div className="relative mt-1">
-                <ConfettiBurst active={sendState === 'success'} />
+                <ConfettiBurst active={sendState === "success"} />
                 <motion.button
                   type="submit"
-                  disabled={sendState === 'loading' || sendState === 'success'}
-                  whileHover={sendState === 'idle' ? { y: -2, filter: 'brightness(1.1)' } : {}}
-                  transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                  className="relative w-full overflow-hidden rounded-xl bg-[#00d4ff] py-4 font-body font-semibold text-[#0a0a0f] transition-[filter] duration-200 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00d4ff]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d0d14]"
+                  disabled={sendState === "loading" || sendState === "success"}
+                  whileHover={
+                    sendState === "idle"
+                      ? { y: -2, filter: "brightness(1.1)" }
+                      : {}
+                  }
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                  className="relative w-full overflow-hidden rounded-xl bg-[#00d4ff] py-4 font-body font-semibold text-[var(--background)] transition-[filter] duration-200 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00d4ff]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
                 >
                   <AnimatePresence mode="wait" initial={false}>
-                    {sendState === 'idle' && (
+                    {sendState === "idle" && (
                       <motion.span
                         key="idle"
                         initial={{ opacity: 0, y: 8 }}
@@ -366,7 +404,7 @@ export default function Contact() {
                         Send Message
                       </motion.span>
                     )}
-                    {sendState === 'loading' && (
+                    {sendState === "loading" && (
                       <motion.span
                         key="loading"
                         initial={{ opacity: 0, y: 8 }}
@@ -379,25 +417,34 @@ export default function Contact() {
                         Sending...
                       </motion.span>
                     )}
-                    {sendState === 'success' && (
+                    {sendState === "success" && (
                       <motion.span
                         key="success"
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 400,
+                          damping: 20,
+                        }}
                         className="flex items-center justify-center gap-2"
                       >
                         <motion.span
                           initial={{ scale: 0 }}
                           animate={{ scale: 1 }}
-                          transition={{ type: 'spring', stiffness: 500, damping: 18, delay: 0.05 }}
+                          transition={{
+                            type: "spring",
+                            stiffness: 500,
+                            damping: 18,
+                            delay: 0.05,
+                          }}
                         >
                           ✓
                         </motion.span>
                         Message Sent!
                       </motion.span>
                     )}
-                    {sendState === 'error' && (
+                    {sendState === "error" && (
                       <motion.span
                         key="error"
                         initial={{ opacity: 0 }}
@@ -412,14 +459,14 @@ export default function Contact() {
               </div>
 
               {/* Reset after success */}
-              {sendState === 'success' && (
+              {sendState === "success" && (
                 <motion.button
                   type="button"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.5 }}
-                  onClick={() => setSendState('idle')}
-                  className="font-body text-xs text-[#8888aa] underline underline-offset-2 hover:text-[#f0f0ff]"
+                  onClick={() => setSendState("idle")}
+                  className="font-body text-xs text-[var(--text-muted)] underline underline-offset-2 hover:text-[var(--text-primary)]"
                 >
                   Send another message
                 </motion.button>
@@ -429,6 +476,6 @@ export default function Contact() {
         </div>
       </div>
     </SectionWrapper>
-  )
+  );
 }
 
